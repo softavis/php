@@ -1,4 +1,4 @@
-ARG PHP_VERSION=8.4
+ARG PHP_VERSION=8.4.29
 ARG NODE_VERSION=22
 ARG COMPOSER_VERSION=latest
 
@@ -9,6 +9,7 @@ FROM node:${NODE_VERSION}-bookworm-slim AS node
 FROM php:${PHP_VERSION}-cli
 
 ARG PHP_VERSION
+RUN php -r 'exit(in_array($argv[1], [PHP_VERSION, PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION], true) ? 0 : 1);' "$PHP_VERSION"
 
 LABEL org.opencontainers.image.title="Softavis PHP CLI"
 LABEL org.opencontainers.image.description="PHP CLI with Composer, Node.js, Symfony CLI and Laravel installer"
@@ -86,7 +87,7 @@ RUN set -eux; \
 RUN set -eux; \
     composer --version; \
     curl -1sLf https://get.symfony.com/cli/installer | bash; \
-    install -m 0755 /root/.symfony5/bin/symfony /usr/local/bin/symfony; \
+    install -m 0755 /root/.config/symfony-cli/bin/symfony /usr/local/bin/symfony; \
     symfony version
 
 RUN set -eux; \

@@ -1,11 +1,11 @@
-PHP_VERSION ?= 8.4
+PHP_VERSION ?= 8.4.29
 IMAGE ?= softavis/php:$(PHP_VERSION)
 LOCAL_USER ?= $(shell id -u):$(shell id -g)
 
 .PHONY: build run php composer symfony laravel
 
 build:
-	docker build --build-arg PHP_VERSION=$(PHP_VERSION) -t $(IMAGE) .
+	docker build --pull --build-arg PHP_VERSION=$(PHP_VERSION) -t $(IMAGE) .
 
 run:
 	docker run --rm -it --user $(LOCAL_USER) -v "$(PWD):/app" -w /app $(IMAGE) bash
