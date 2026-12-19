@@ -55,3 +55,7 @@ Images are published as:
 
 - `softavis/php:<php-version>`
 - `softavis/php:<php-version>-<commit-sha>`
+- `softavis/php:<major>.<minor>.<patch>` for PHP 8.2 through 8.5
+
+The 7.3 through 8.1 tags are legacy builds. They do not include the
+December 2026 upstream security releases.
